@@ -1,0 +1,2 @@
+<script setup lang="ts">definePageMeta({middleware:'auth'});const api=useRequestFetch();const {data}=await useAsyncData('notifications',()=>api<{id:string;request_id:string;message:string}[]>('/api/notifications'),{default:()=>[]})</script>
+<template><div><DeskNav/><main><h1>Уведомления</h1><section v-for="n in data" :key="n.id" class="card"><NuxtLink :to="'/desk/'+n.request_id">{{n.message}}</NuxtLink></section><p v-if="!data.length">Нет уведомлений.</p></main></div></template>

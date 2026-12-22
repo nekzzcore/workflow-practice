@@ -1,0 +1,16 @@
+<script setup lang="ts">
+import {priorities,latestGate,type RequestItem} from '../../../shared/workflow'
+definePageMeta({middleware:'auth'});useSeoMeta({title:'Заявки · WorkFlow',robots:'noindex'})
+const {user}=useSession(),route=useRoute(),router=useRouter()
+const search=ref(String(route.query.q??'')),list=ref<RequestItem[]>([]),loading=ref(false),error=ref(''),title=ref(''),description=ref(''),priority=ref('Normal'),category=ref('tech'),pending=ref(false)
+const gate=latestGate()
+const ssrFetch=useRequestFetch()
+const {data:categories}=await useAsyncData('categories',()=>ssrFetch<{id:string;name:string}[]>('/api/categories'),{default:()=>[]})
+async function refresh(){const k=gate.next();loading.value=true;error.value='';try{const result=await ssrFetch<RequestItem[]>('/api/requests',{query:{q:search.value}});if(gate.valid(k))list.value=result}catch(e){if(gate.valid(k)){error.value=readableError(e);if((e as {statusCode?:number}).statusCode===401)await navigateTo('/login')}}finally{if(gate.valid(k))loading.value=false}}
+await refresh()
+let timer:ReturnType<typeof setTimeout>|undefined
+watch(search,()=>{clearTimeout(timer);router.replace({query:search.value?{q:search.value}:{}});timer=setTimeout(refresh,200)})
+onBeforeUnmount(()=>clearTimeout(timer))
+async function create(){if(pending.value)return;pending.value=true;error.value='';try{const r=await $fetch<{id:string}>('/api/requests',{method:'POST',body:{title:title.value,description:description.value,priority:priority.value,category_id:category.value,client_id:user.value?.role==='Client'?user.value?.id:'client'}});await navigateTo('/desk/'+r.id)}catch(e){error.value=readableError(e)}finally{pending.value=false}}
+</script>
+<template><div><DeskNav/><main><h1>Рабочий стол</h1><p v-if="error" role="alert" class="error">{{error}}</p><div class="grid"><section v-if="user?.role!=='Agent'" class="card"><h2>Новая заявка</h2><form @submit.prevent="create"><label for="title">Название</label><input id="title" v-model="title" required maxlength="120"><label for="desc">Описание</label><textarea id="desc" v-model="description" required maxlength="2000"/><label for="priority">Приоритет</label><select id="priority" v-model="priority"><option v-for="p in priorities" :key="p">{{p}}</option></select><label for="category">Категория</label><select id="category" v-model="category"><option v-for="c in categories" :key="c.id" :value="c.id">{{c.name}}</option></select><p><button :disabled="pending">Создать заявку</button></p></form></section><section class="card"><h2>Поиск заявок</h2><label for="search">Поиск</label><input id="search" v-model="search" placeholder="Название или описание"><p v-if="loading" role="status">Загрузка…</p><p class="muted">Найдено: {{list.length}}</p><button class="secondary" @click="refresh">Обновить</button></section></div><section class="card scroll"><h2>Журнал</h2><table><thead><tr><th>Название</th><th>Статус</th><th>Приоритет</th><th>Исполнитель</th></tr></thead><tbody><tr v-for="r in list" :key="r.id"><td><NuxtLink class="requestTitle" :to="'/desk/'+r.id">{{r.title}}</NuxtLink></td><td>{{r.status}}</td><td>{{r.priority}}</td><td>{{r.agent_name||'—'}}</td></tr></tbody></table><p v-if="!loading&&!list.length">Нет заявок.</p></section></main></div></template>

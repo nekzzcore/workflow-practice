@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test'
+export default defineConfig({testDir:'./tests/e2e',workers:1,use:{baseURL:'http://127.0.0.1:3100',launchOptions:process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']}:{}},webServer:{command:'node .output/server/index.mjs',url:'http://127.0.0.1:3100',reuseExistingServer:false,env:{PORT:'3100',HOST:'127.0.0.1',WORKFLOW_DEMO:'1',WORKFLOW_DB_PATH:'memory://',WORKFLOW_SECURE_COOKIE:'0'}}})

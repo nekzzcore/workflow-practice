@@ -1,0 +1,2 @@
+<script setup lang="ts">usePublicSeo('Центр помощи','Пошаговая инструкция по работе с заявками.','/help')</script>
+<template><div><PublicNav/><main class="article"><h1>Центр помощи</h1><article class="card"><h2>Работа с запросом</h2><ol><li>Создайте заявку.</li><li>Оператор назначает активного исполнителя.</li><li>Исполнитель изменяет статус и добавляет комментарии.</li></ol><NuxtLink :prefetch="false" to="/articles">Читать статьи</NuxtLink></article></main></div></template>

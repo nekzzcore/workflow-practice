@@ -1,0 +1,34 @@
+[
+  {
+    "path": "/",
+    "ttfbMs": 5,
+    "domMs": 49,
+    "jsBytes": 221403,
+    "jsRequests": 13,
+    "htmlBytes": 3793
+  },
+  {
+    "path": "/faq",
+    "ttfbMs": 7,
+    "domMs": 47,
+    "jsBytes": 221403,
+    "jsRequests": 13,
+    "htmlBytes": 3270
+  },
+  {
+    "path": "/help",
+    "ttfbMs": 5,
+    "domMs": 51,
+    "jsBytes": 221403,
+    "jsRequests": 13,
+    "htmlBytes": 2967
+  },
+  {
+    "path": "/articles/sla",
+    "ttfbMs": 6,
+    "domMs": 46,
+    "jsBytes": 222412,
+    "jsRequests": 14,
+    "htmlBytes": 2860
+  }
+]

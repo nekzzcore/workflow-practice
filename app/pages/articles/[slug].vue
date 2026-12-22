@@ -1,0 +1,2 @@
+<script setup lang="ts">import {articles} from '../../../shared/articles';const route=useRoute();const a=articles.find(x=>x.slug===route.params.slug);if(!a)throw createError({statusCode:404,statusMessage:'Article not found'});usePublicSeo(a.title,a.description,'/articles/'+a.slug)</script>
+<template><div><PublicNav/><main v-if="a" class="article"><NuxtLink :prefetch="false" to="/articles">Все статьи</NuxtLink><h1>{{a.title}}</h1><p>{{a.body}}</p></main></div></template>

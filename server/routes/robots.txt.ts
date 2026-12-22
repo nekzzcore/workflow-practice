@@ -1,0 +1,1 @@
+export default defineEventHandler(e=>{setHeader(e,'Content-Type','text/plain; charset=utf-8');return 'User-agent: *\nDisallow: /desk\nDisallow: /api\nDisallow: /login\nSitemap: '+useRuntimeConfig(e).public.siteUrl.replace(/\/$/,'')+'/sitemap.xml\n'})

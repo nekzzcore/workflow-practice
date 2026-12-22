@@ -1,0 +1,1 @@
+<template><header><NuxtLink :prefetch="false" class="navlink" to="/">WorkFlow</NuxtLink><nav aria-label="Основная навигация"><NuxtLink :prefetch="false" to="/faq">FAQ</NuxtLink><NuxtLink :prefetch="false" to="/help">Помощь</NuxtLink><NuxtLink :prefetch="false" to="/articles">Статьи</NuxtLink><NuxtLink :prefetch="false" to="/login">Войти</NuxtLink></nav></header></template>

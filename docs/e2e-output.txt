@@ -1,0 +1,24 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> workflow-practice@1.0.0 test:e2e
+> playwright test
+
+[WebServer] (node:409) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:417) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/flow.spec.ts:2:1 › login → create → assign → change status → comment → refresh → logout (2.1s)
+  ✓  2 tests/e2e/flow.spec.ts:8:1 › public SSR, metadata, 404 and no hydration warning (125ms)
+  ✓  3 tests/e2e/flow.spec.ts:14:1 › API auth, comment idempotency, conflicting version, file caps (65ms)
+  ✓  4 tests/e2e/flow.spec.ts:26:1 › admin SLA and escalation, attachments, notifications, permissions (115ms)
+  ✓  5 tests/e2e/flow.spec.ts:45:1 › UI handles HTTP 500 and 409 without concealing error (534ms)
+
+  5 passed (3.7s)
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
