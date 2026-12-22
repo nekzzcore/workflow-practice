@@ -1,0 +1,2 @@
+import {defineConfig} from '@playwright/test'
+export default defineConfig({testDir:'./tests',testMatch:'*.spec.js',workers:1,use:{baseURL:'http://127.0.0.1:4184',headless:true,launchOptions:process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{},screenshot:'only-on-failure'},webServer:{command:'PORT=4184 DATA_FILE=/tmp/pulse-e2e-'+process.pid+'.json node server/index.mjs',url:'http://127.0.0.1:4184',reuseExistingServer:false}})

@@ -1,9 +1,6 @@
 node_modules/
-.nuxt/
-.output/
-.env
-.data/
-coverage/
+dist/
+var/
 playwright-report/
 test-results/
 *.log

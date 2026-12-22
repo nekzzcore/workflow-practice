@@ -1,2 +1,0 @@
-PostgreSQL 17: login, create request, readback OK
-Локальный сервер, отдельная демонстрационная база, без Docker.

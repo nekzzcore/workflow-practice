@@ -1,2 +1,0 @@
-<script setup lang="ts">const {user,logout}=useSession()</script>
-<template><header><NuxtLink class="navlink" to="/desk">WorkFlow · Заявки</NuxtLink><nav aria-label="Рабочая навигация"><NuxtLink v-if="user?.role==='Admin'" to="/desk/admin">Администрирование</NuxtLink><NuxtLink to="/desk/notifications">Уведомления</NuxtLink><span>{{user?.name}} · {{user?.role}}</span><button class="secondary" @click="logout">Выйти</button></nav></header></template>

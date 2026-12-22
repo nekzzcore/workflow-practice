@@ -1,1 +1,0 @@
-<template><NuxtLoadingIndicator/><NuxtPage/></template>
